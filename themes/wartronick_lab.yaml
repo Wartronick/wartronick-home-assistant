@@ -1,0 +1,27 @@
+Wartronick Lab:
+  # Core surfaces
+  primary-background-color: "#0b0f17"
+  secondary-background-color: "#111827"
+  card-background-color: "#151d2e"
+  ha-card-background: "#151d2e"
+  ha-card-border-radius: "14px"
+  ha-card-border-color: "#253147"
+  ha-card-border-width: "1px"
+  ha-card-box-shadow: "0 4px 16px rgba(0, 0, 0, 0.35)"
+
+  # Text & accents
+  primary-text-color: "#e6edf3"
+  secondary-text-color: "#8b9bb4"
+  primary-color: "#00d4ff"
+  accent-color: "#00d4ff"
+  state-active-color: "#f59e0b"
+  state-light-active-color: "#fbbf24"
+  state-switch-active-color: "#00d4ff"
+
+  # Header & sidebar
+  app-header-background-color: "#0b0f17"
+  app-header-text-color: "#e6edf3"
+  sidebar-background-color: "#0e1420"
+  sidebar-selected-icon-color: "#00d4ff"
+  sidebar-selected-text-color: "#00d4ff"
+  divider-color: "#222c40"
