@@ -1,0 +1,54 @@
+views:
+- title: Home
+  sections:
+  - type: grid
+    cards:
+    - type: heading
+      heading_style: title
+    - show_state: false
+      show_name: true
+      camera_view: auto
+      fit_mode: cover
+      type: picture-entity
+      entity: camera.ender3a_cam
+      grid_options:
+        columns: full
+    column_span: 2
+  - type: grid
+    cards:
+    - type: heading
+      heading_style: title
+    - show_state: false
+      show_name: true
+      camera_view: auto
+      fit_mode: cover
+      type: picture-entity
+      entity: camera.ender3b_cam
+      grid_options:
+        columns: full
+    column_span: 2
+  - type: grid
+    cards:
+    - type: heading
+      heading: Nova seção
+    - type: horizontal-stack
+      cards:
+      - type: custom:webrtc-camera
+        url: Watch-Dog-1
+        mode: mse
+        title: Lab Cam 1
+        poster: http://100.87.146.13:1984/api/frame.jpeg?src=Watch-Dog-1
+      - type: custom:webrtc-camera
+        url: Watch-Dog-2
+        mode: mse
+        title: Lab Cam 2
+        poster: http://100.87.146.13:1984/api/frame.jpeg?src=Watch-Dog-2
+      - type: custom:webrtc-camera
+        url: Watch-Dog-3
+        mode: mjpeg
+        title: Lab Cam 3
+        poster: http://100.87.146.13:1984/api/frame.jpeg?src=Watch-Dog-3
+      grid_options:
+        rows: 6
+        columns: 48
+    column_span: 4
