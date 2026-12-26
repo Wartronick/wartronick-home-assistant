@@ -1,0 +1,136 @@
+- id: '1776023232626'
+  alias: Zone Notification
+  description: ''
+  use_blueprint:
+    path: homeassistant/notify_leaving_zone.yaml
+    input:
+      person_entity: person.wartronick
+      zone_entity: zone.home
+      notify_device: 356a9186a230cbcef0a1e49c7749d802
+- id: '1793202225800'
+  alias: CYD - Control
+  description: EXEC
+  triggers:
+  - topic: home_lab/cyd/cmd/light/+
+    trigger: mqtt
+  actions:
+  - choose:
+    - conditions:
+      - condition: template
+        value_template: '{{ trigger.topic.endswith(''/1'') }}'
+      sequence:
+      - target:
+          entity_id: light.light_a
+        action: light.{{ 'turn_on' if trigger.payload == 'ON' else 'turn_off' }}
+    - conditions:
+      - condition: template
+        value_template: '{{ trigger.topic.endswith(''/2'') }}'
+      sequence:
+      - target:
+          entity_id: light.light_b
+        action: light.{{ 'turn_on' if trigger.payload == 'ON' else 'turn_off' }}
+    - conditions:
+      - condition: template
+        value_template: '{{ trigger.topic.endswith(''/3'') }}'
+      sequence:
+      - target:
+          entity_id: light.light_c
+        action: light.{{ 'turn_on' if trigger.payload == 'ON' else 'turn_off' }}
+    - conditions:
+      - condition: template
+        value_template: '{{ trigger.topic.endswith(''/4'') }}'
+      sequence:
+      - target:
+          entity_id: light.light_d
+        action: light.{{ 'turn_on' if trigger.payload == 'ON' else 'turn_off' }}
+    - conditions:
+      - condition: template
+        value_template: '{{ trigger.topic.endswith(''/5'') }}'
+      sequence:
+      - target:
+          entity_id: light.light_rgb
+        action: light.{{ 'turn_on' if trigger.payload == 'ON' else 'turn_off' }}
+    - conditions:
+      - condition: template
+        value_template: '{{ trigger.topic.endswith(''/6'') }}'
+      sequence:
+      - target:
+          entity_id: light.led_strip_iot
+        action: light.{{ 'turn_on' if trigger.payload == 'ON' else 'turn_off' }}
+    - conditions:
+      - condition: template
+        value_template: '{{ trigger.topic.endswith(''/7'') }}'
+      sequence:
+      - target:
+          entity_id: switch.bancada
+        action: switch.{{ 'turn_on' if trigger.payload == 'ON' else 'turn_off' }}
+    - conditions:
+      - condition: template
+        value_template: '{{ trigger.topic.endswith(''/8'') }}'
+      sequence:
+      - target:
+          entity_id: switch.oficina
+        action: switch.{{ 'turn_on' if trigger.payload == 'ON' else 'turn_off' }}
+  mode: queued
+- id: '1793202411086'
+  alias: CYD - Sinc
+  description: Sinc
+  triggers:
+  - entity_id:
+    - light.light_a
+    - light.light_b
+    - light.light_c
+    - light.light_d
+    - light.light_rgb
+    - light.led_strip_iot
+    - switch.bancada
+    - switch.oficina
+    trigger: state
+  - topic: home_lab/cyd/status
+    payload: online
+    trigger: mqtt
+  - event: start
+    trigger: homeassistant
+  actions:
+  - data:
+      topic: home_lab/cyd/light/1
+      payload: '{{ ''ON'' if is_state(''light.light_a'', ''on'') else ''OFF'' }}'
+      retain: true
+    action: mqtt.publish
+  - data:
+      topic: home_lab/cyd/light/2
+      payload: '{{ ''ON'' if is_state(''light.light_b'', ''on'') else ''OFF'' }}'
+      retain: true
+    action: mqtt.publish
+  - data:
+      topic: home_lab/cyd/light/3
+      payload: '{{ ''ON'' if is_state(''light.light_c'', ''on'') else ''OFF'' }}'
+      retain: true
+    action: mqtt.publish
+  - data:
+      topic: home_lab/cyd/light/4
+      payload: '{{ ''ON'' if is_state(''light.light_d'', ''on'') else ''OFF'' }}'
+      retain: true
+    action: mqtt.publish
+  - data:
+      topic: home_lab/cyd/light/5
+      payload: '{{ ''ON'' if is_state(''light.light_rgb'', ''on'') else ''OFF'' }}'
+      retain: true
+    action: mqtt.publish
+  - data:
+      topic: home_lab/cyd/light/6
+      payload: '{{ ''ON'' if is_state(''light.led_strip_iot'', ''on'') else ''OFF''
+        }}'
+      retain: true
+    action: mqtt.publish
+  - data:
+      topic: home_lab/cyd/light/7
+      payload: '{{ ''ON'' if is_state(''switch.bancada'', ''on'') else ''OFF'' }}'
+      retain: true
+    action: mqtt.publish
+  - data:
+      topic: home_lab/cyd/light/8
+      payload: '{{ ''ON'' if is_state(''switch.oficina'', ''on'') else ''OFF'' }}'
+      retain: true
+    action: mqtt.publish
+  mode: restart
