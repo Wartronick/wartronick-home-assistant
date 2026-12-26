@@ -1,0 +1,118 @@
+default_config:
+
+frontend:
+  themes: !include_dir_merge_named themes
+
+automation: !include automations.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml
+
+recorder:
+  purge_keep_days: 7
+  auto_purge: true
+  commit_interval: 30
+  exclude:
+    domains:
+      - camera
+      - media_player
+    entities:
+      - sun.sun
+      - sensor.rpi_4_ip
+      - sensor.rpi_4_cpu
+      - sensor.rpi_4_memory
+      - sensor.rpi_4_disk
+      - sensor.rpi_3_ip
+      - sensor.rpi_3_cpu
+      - sensor.rpi_3_memory
+      - sensor.rpi_3_disk
+
+logger:
+  default: warning
+  logs:
+    custom_components.hacs: critical
+
+mqtt:
+  switch: !include_dir_merge_list mqtt_switches/
+  sensor: !include_dir_merge_list mqtt_sensors/
+
+homeassistant:
+  customize:
+    switch.channel_1:
+      assumed_state: false
+    switch.channel_2:
+      assumed_state: false
+    switch.channel_3:
+      assumed_state: false
+    switch.channel_4:
+      assumed_state: false
+    switch.channel_5:
+      assumed_state: false
+    switch.channel_6:
+      assumed_state: false
+    switch.channel_7:
+      assumed_state: false
+    switch.channel_8:
+      assumed_state: false
+
+google_assistant:
+  project_id: wartronick-home
+  service_account: !include SERVICE_ACCOUNT.json
+  report_state: true
+  expose_by_default: false
+  entity_config:
+    sensor.temperature:
+      name: RainMaker Temperature
+      room: Workshop
+      expose: true
+    sensor.humidity:
+      name: RainMaker Humidity
+      room: Workshop
+      expose: true
+    sensor.ender3a_bed_temp:
+      name: Ender 3A Bed Temp
+      room: Workshop
+      expose: true
+    sensor.ender3a_tool_temp:
+      name: Ender 3A Tool Temp
+      room: Workshop
+      expose: true
+    button.ender3a_reboot:
+      name: Ender 3A Reboot
+      room: Workshop
+      expose: true
+    camera.ender3a_cam:
+      name: Ender 3A Camera
+      room: Workshop
+      expose: true
+    sensor.ender3b_bed_temp:
+      name: Ender 3B Bed Temp
+      room: Workshop
+      expose: true
+    sensor.ender3b_tool_temp:
+      name: Ender 3B Tool Temp
+      room: Workshop
+      expose: true
+    button.ender3b_reboot:
+      name: Ender 3B Reboot
+      room: Workshop
+      expose: true
+    camera.ender3b_cam:
+      name: Ender 3B Camera
+      room: Workshop
+      expose: true
+    script.preheat_ender3a_pla:
+      name: Preheat Ender 3A PLA
+      room: Workshop
+      expose: true
+    script.cooldown_ender3a:
+      name: Cooldown Ender 3A
+      room: Workshop
+      expose: true
+    script.preheat_ender3b_pla:
+      name: Preheat Ender 3B PLA
+      room: Workshop
+      expose: true
+    script.cooldown_ender3b:
+      name: Cooldown Ender 3B
+      room: Workshop
+      expose: true
