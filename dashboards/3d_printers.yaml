@@ -1,0 +1,188 @@
+views:
+- title: Printers
+  header:
+    layout: center
+    badges_position: top
+    badges_wrap: wrap
+  sections:
+  - type: grid
+    cards:
+    - type: heading
+      heading: ENDER 3 - A
+      heading_style: title
+      icon: mdi:printer-3d-nozzle-outline
+    - type: gauge
+      entity: sensor.ender3a_bed_temp
+      name: Bed Temp
+      needle: false
+      severity:
+        green: 0
+        yellow: 35
+        red: 55
+      min: 0
+      max: 100
+    - type: gauge
+      entity: sensor.ender3a_tool_temp
+      name: Tool Temp
+      severity:
+        green: 0
+        yellow: 110
+        red: 220
+      min: 0
+      max: 250
+    - type: tile
+      entity: number.ender3a_bed_temp
+      name: Set Bed Temp
+      grid_options:
+        columns: 12
+        rows: 2
+      features:
+      - type: numeric-input
+        style: buttons
+    - type: tile
+      entity: number.ender3a_tool_temp
+      name: Set Tool Temp
+      grid_options:
+        columns: 12
+        rows: 2
+      features:
+      - type: numeric-input
+        style: buttons
+    - type: entity
+      entity: sensor.ender3a_progress
+      name: Job Percentage
+      grid_options:
+        columns: 12
+        rows: 2
+    - type: entity
+      entity: sensor.ender3a_state
+      name: Printer State
+      grid_options:
+        columns: 12
+        rows: 2
+    - type: entities
+      entities:
+      - entity: sensor.ender3a_bed_target
+        name: Target - Bed Temp
+      - entity: sensor.ender3a_tool_target
+        name: Target - Tool Temp
+      - entity: sensor.ender3a_eta
+        name: Finish Time
+      grid_options:
+        columns: 12
+      state_color: true
+    - type: entities
+      entities:
+      - entity: script.preheat_ender3a_pla
+        name: Preheat PLA (60 / 200 °C)
+      - entity: script.cooldown_ender3a
+        name: Cooldown (0 °C)
+      - entity: button.ender3a_reboot
+        name: Reboot
+      grid_options:
+        columns: 12
+      state_color: true
+    - show_state: false
+      show_name: true
+      camera_view: auto
+      fit_mode: fill
+      type: picture-entity
+      entity: camera.ender3a_cam
+      grid_options:
+        columns: full
+        rows: 8
+      camera_image: camera.ender3a_cam
+      name: ENDER 3 - A
+    column_span: 2
+  - type: grid
+    cards:
+    - type: heading
+      heading: ENDER 3 - B
+      heading_style: title
+      icon: mdi:printer-3d-nozzle-outline
+    - type: gauge
+      entity: sensor.ender3b_bed_temp
+      name: Bed Temp
+      needle: false
+      severity:
+        green: 0
+        yellow: 35
+        red: 55
+      min: 0
+      max: 100
+    - type: gauge
+      entity: sensor.ender3b_tool_temp
+      name: Tool Temp
+      severity:
+        green: 0
+        yellow: 110
+        red: 220
+      min: 0
+      max: 250
+    - type: tile
+      entity: number.ender3b_bed_temp
+      name: Set Bed Temp
+      grid_options:
+        columns: 12
+        rows: 2
+      features:
+      - type: numeric-input
+        style: buttons
+    - type: tile
+      entity: number.ender3b_tool_temp
+      name: Set Tool Temp
+      grid_options:
+        columns: 12
+        rows: 2
+      features:
+      - type: numeric-input
+        style: buttons
+    - type: entity
+      entity: sensor.ender3b_progress
+      name: Job Percentage
+      grid_options:
+        columns: 12
+        rows: 2
+    - type: entity
+      entity: sensor.ender3b_state
+      name: Printer State
+      grid_options:
+        columns: 12
+        rows: 2
+    - type: entities
+      entities:
+      - entity: sensor.ender3b_bed_target
+        name: Target - Bed Temp
+      - entity: sensor.ender3b_tool_target
+        name: Target - Tool Temp
+      - entity: sensor.ender3b_eta
+        name: Finish Time
+      grid_options:
+        columns: 12
+      state_color: true
+    - type: entities
+      entities:
+      - entity: script.preheat_ender3b_pla
+        name: Preheat PLA (60 / 200 °C)
+      - entity: script.cooldown_ender3b
+        name: Cooldown (0 °C)
+      - entity: button.ender3b_reboot
+        name: Reboot
+      grid_options:
+        columns: 12
+      state_color: true
+    - show_state: false
+      show_name: true
+      camera_view: auto
+      fit_mode: fill
+      type: picture-entity
+      entity: camera.ender3b_cam
+      grid_options:
+        columns: full
+        rows: 8
+      camera_image: camera.ender3b_cam
+      name: ENDER 3 - B
+    column_span: 2
+  type: sections
+  max_columns: 4
+  cards: []
