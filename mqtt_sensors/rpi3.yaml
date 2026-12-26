@@ -1,0 +1,32 @@
+- name: "RPi 3 IP"
+  unique_id: rpi3_ip
+  state_topic: "rpi3/status/ip"
+  icon: "mdi:ip-network"
+
+- name: "RPi 3 CPU"
+  unique_id: rpi3_cpu
+  state_topic: "rpi3/status/cpu"
+  value_template: "{{ value | replace('CPU: ', '') | float(0) }}"
+  unit_of_measurement: "%"
+  icon: "mdi:cpu-64-bit"
+
+- name: "RPi 3 Temperature"
+  unique_id: rpi3_temp
+  state_topic: "rpi3/status/temp"
+  value_template: "{{ value | replace(\"'\", \"\") | replace(\"C\", \"\") | float(0) }}"
+  unit_of_measurement: "°C"
+  device_class: "temperature"
+
+- name: "RPi 3 Memory"
+  unique_id: rpi3_mem
+  state_topic: "rpi3/status/mem"
+  value_template: "{{ value.split(' ') | last | replace('%', '') | float(0) }}"
+  unit_of_measurement: "%"
+  icon: "mdi:memory"
+
+- name: "RPi 3 Disk"
+  unique_id: rpi3_disk
+  state_topic: "rpi3/status/disk"
+  value_template: "{{ value.split(' ') | last | replace('%', '') | float(0) }}"
+  unit_of_measurement: "%"
+  icon: "mdi:harddisk"
