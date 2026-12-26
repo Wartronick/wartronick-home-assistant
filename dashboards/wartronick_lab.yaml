@@ -1,0 +1,394 @@
+views:
+- title: Main Dashboard
+  sections:
+  - type: grid
+    cards:
+    - type: entities
+      entities:
+      - entity: light.light_a
+        secondary_info: brightness
+      - entity: light.light_b
+        secondary_info: brightness
+      - entity: light.light_c
+        secondary_info: brightness
+      - entity: light.light_d
+        secondary_info: brightness
+      - entity: light.light_rgb
+        secondary_info: brightness
+      - entity: light.led_strip_iot
+      - entity: switch.bancada
+        name: Bench Light
+        icon: mdi:toggle-switch-variant-off
+      - entity: switch.oficina
+        icon: mdi:toggle-switch-variant-off
+        name: Workshop Light
+      grid_options:
+        columns: 12
+        rows: 8
+      show_header_toggle: true
+      title: Tuya Devices
+      state_color: true
+    - clock_size: large
+      show_seconds: false
+      type: clock
+      grid_options:
+        columns: 12
+        rows: 2
+    - type: entities
+      entities:
+      - person.wartronick
+      grid_options:
+        columns: 12
+        rows: 2
+    - graph: line
+      type: sensor
+      detail: 1
+      grid_options:
+        columns: 12
+        rows: 2
+      entity: sensor.wartronick_tab_battery_level
+    - graph: line
+      type: sensor
+      detail: 1
+      grid_options:
+        columns: 12
+        rows: 2
+      entity: sensor.wartronick_phone_battery_level
+    - type: media-control
+      entity: media_player.oficina
+      grid_options:
+        columns: 12
+        rows: 3
+    - graph: line
+      type: sensor
+      detail: 2
+      grid_options:
+        columns: 12
+        rows: 2
+      entity: sensor.router_carregar
+      name: Upload Speed
+    - graph: line
+      type: sensor
+      grid_options:
+        columns: 12
+        rows: 2
+      detail: 2
+      name: Download Speed
+      entity: sensor.router_baixar
+      unit: Mbit/s
+    - type: media-control
+      entity: media_player.nesthub9b08
+      grid_options:
+        rows: 3
+        columns: 12
+    - type: button
+      name: Send to Nest Hub
+      icon: mdi:cast-connected
+      tap_action:
+        action: perform-action
+        perform_action: cast.show_lovelace_view
+        data:
+          entity_id: media_player.nesthub9b08
+          dashboard_path: wartronick-lab
+          view_path: '0'
+    - type: button
+      name: AI
+      icon: mdi:microphone
+      tap_action:
+        action: assist
+    column_span: 2
+    background:
+      color: dark-grey
+      opacity: 50
+  - type: grid
+    cards:
+    - type: entities
+      entities:
+      - entity: sensor.rpi_3_ip
+      - entity: sensor.rpi_3_temperature
+      - entity: sensor.rpi_3_memory
+      - entity: sensor.rpi_3_cpu
+      - entity: sensor.rpi_3_disk
+      grid_options:
+        rows: 5
+        columns: 12
+      title: Server A
+    - type: entities
+      entities:
+      - entity: sensor.rpi_4_ip
+      - entity: sensor.rpi_4_temperature
+      - entity: sensor.rpi_4_memory
+      - entity: sensor.rpi_4_cpu
+      - entity: sensor.rpi_4_disk
+      grid_options:
+        rows: 5
+        columns: 12
+      title: Server B
+    - show_current: true
+      show_forecast: true
+      type: weather-forecast
+      entity: weather.forecast_home_lab
+      forecast_type: daily
+      grid_options:
+        columns: 24
+        rows: 5
+    - type: gauge
+      entity: sensor.clima_oficina_temperatura
+      grid_options:
+        rows: 4
+        columns: 12
+      max: 50
+    - type: gauge
+      entity: sensor.clima_oficina_umidade
+      grid_options:
+        rows: 4
+        columns: 12
+      unit: ' %'
+      needle: false
+    column_span: 2
+    background:
+      color: dark-grey
+      opacity: 50
+  - type: grid
+    cards:
+    - type: heading
+      heading_style: title
+    - type: entities
+      show_header_toggle: true
+      entities:
+      - entity: switch.channel_1
+        name: CHANNEL 1
+        icon: mdi:power-socket-br
+      - entity: switch.channel_2
+        name: CHANNEL 2
+        icon: mdi:power-socket-br
+      - entity: switch.channel_3
+        name: CHANNEL 3
+        icon: mdi:power-socket-br
+      - entity: switch.channel_4
+        name: CHANNEL 4
+        icon: mdi:power-socket-br
+      - entity: switch.channel_5
+        name: CHANNEL 5
+        icon: mdi:power-socket-br
+      - entity: switch.channel_6
+        name: CHANNEL 6
+        icon: mdi:power-socket-br
+      - entity: switch.channel_7
+        name: CHANNEL 7
+        icon: mdi:power-socket-br
+      - entity: switch.channel_8
+        name: CHANNEL 8
+        icon: mdi:power-socket-br
+      title: RainMaker
+    - type: map
+      entities:
+      - device_tracker.wartronick_phone
+      - device_tracker.wartronick_tab_2
+      theme_mode: auto
+      grid_options:
+        columns: 12
+        rows: 7
+    column_span: 2
+    background:
+      color: grey
+      opacity: 50
+  - type: grid
+    cards:
+    - type: heading
+      heading_style: title
+      grid_options:
+        columns: 24
+        rows: 1
+    - square: false
+      type: grid
+      columns: 2
+      cards:
+      - type: sensor
+        entity: sensor.temperature
+        graph: line
+        name: Temp
+        icon: mdi:thermometer
+      - type: sensor
+        entity: sensor.humidity
+        graph: line
+        name: Humidity
+        icon: mdi:water-percent
+      - type: sensor
+        entity: sensor.brightness
+        graph: line
+        name: Brigghtness
+        icon: mdi:brightness-6
+      - type: sensor
+        entity: sensor.pressure
+        graph: line
+        name: Pressure
+        icon: mdi:gauge
+      grid_options:
+        columns: 24
+        rows: auto
+    column_span: 2
+    background:
+      color: grey
+      opacity: 50
+  - type: grid
+    cards:
+    - type: heading
+      heading: Wartronick Lab - Energy Status
+      heading_style: title
+      icon: mdi:flash
+    - type: gauge
+      entity: sensor.oficina_smart_meter_wifi_pro_voltage
+      unit: V
+      max: 150
+      needle: false
+      grid_options:
+        columns: 16
+        rows: 4
+      severity:
+        green: 110
+        yellow: 120
+        red: 130
+      min: 90
+    - type: gauge
+      entity: sensor.oficina_smart_meter_wifi_pro_current
+      unit: A
+      max: 50
+      grid_options:
+        columns: 16
+        rows: 4
+      severity:
+        green: 0
+        yellow: 3
+        red: 5
+    - type: gauge
+      entity: sensor.oficina_smart_meter_wifi_pro_power
+      unit: W
+      max: 5000
+      severity:
+        green: 0
+        yellow: 1000
+        red: 2000
+      grid_options:
+        rows: 4
+        columns: 16
+    - type: tile
+      entity: sensor.oficina_smart_meter_wifi_pro_total_energy
+      name: Total Energy
+      grid_options:
+        columns: 16
+        rows: 1
+    column_span: 4
+    background:
+      color: light-grey
+      opacity: 50
+  - type: grid
+    cards:
+    - type: heading
+      heading: Câmeras
+      heading_style: title
+      icon: mdi:webcam
+    - type: horizontal-stack
+      cards:
+      - type: custom:webrtc-camera
+        url: Watch-Dog-1
+        mode: mse
+        poster: http://100.87.146.13:1984/api/frame.jpeg?src=Watch-Dog-1
+        title: Lab Cam 1
+        style: 'video::-webkit-media-controls { display: none !important; }'
+      - type: custom:webrtc-camera
+        url: Watch-Dog-2
+        mode: mse
+        poster: http://100.87.146.13:1984/api/frame.jpeg?src=Watch-Dog-2
+        title: Lab Cam 2
+        style: 'video::-webkit-media-controls { display: none !important; }'
+      - type: custom:webrtc-camera
+        url: Watch-Dog-3
+        mode: mjpeg
+        poster: http://100.87.146.13:1984/api/frame.jpeg?src=Watch-Dog-3
+        title: Lab Cam 3
+        style: 'video::-webkit-media-controls { display: none !important; }'
+      grid_options:
+        rows: 6
+        columns: 48
+    column_span: 4
+    background:
+      color: dark-grey
+      opacity: 20
+  - type: grid
+    cards:
+    - type: heading
+      heading: ENDER 3 - A
+      heading_style: title
+      icon: mdi:printer-3d-nozzle
+      badges: []
+    - type: entities
+      entities:
+      - entity: sensor.ender3a_state
+        name: Printer State
+      - entity: sensor.ender3a_progress
+        name: Job Percentege
+      - entity: sensor.ender3a_bed_temp
+        name: Bed Temp
+      - entity: sensor.ender3a_tool_temp
+        name: Tool Temp
+      - entity: button.ender3a_reboot
+      grid_options:
+        columns: 12
+        rows: 5
+    - show_state: false
+      show_name: true
+      camera_view: auto
+      fit_mode: cover
+      type: picture-entity
+      entity: camera.ender3a_cam
+      grid_options:
+        columns: 12
+        rows: 5
+      name: Ender A
+    column_span: 2
+    background:
+      color: dark-grey
+      opacity: 50
+  - type: grid
+    cards:
+    - type: heading
+      heading: ENDER 3 - B
+      heading_style: title
+      icon: mdi:printer-3d-nozzle
+    - type: entities
+      entities:
+      - entity: sensor.ender3b_state
+        name: Printer State
+      - entity: sensor.ender3b_progress
+        name: Job Percentege
+      - entity: sensor.ender3b_bed_temp
+        name: Bed Temp
+      - entity: sensor.ender3b_tool_temp
+        name: Tool Temp
+      - entity: button.ender3b_reboot
+      grid_options:
+        columns: 12
+        rows: 5
+    - show_state: false
+      show_name: true
+      camera_view: auto
+      fit_mode: cover
+      type: picture-entity
+      entity: camera.ender3b_cam
+      grid_options:
+        columns: 12
+        rows: 5
+      name: Ender B
+    column_span: 2
+    background:
+      color: dark-grey
+      opacity: 50
+  header:
+    layout: responsive
+    badges_position: bottom
+    badges_wrap: scroll
+  cards: []
+  type: sections
+  icon: mdi:home
+  max_columns: 4
