@@ -1,0 +1,19 @@
+# Secrets & Credentials
+secrets.yaml
+SERVICE_ACCOUNT.json
+*.json
+!SERVICE_ACCOUNT.example.json
+
+# Home Assistant Runtime & Storage
+.storage/
+*.db
+*.db-shm
+*.db-wal
+*.log
+*.bak*
+*.tar.gz
+deps/
+tts/
+__pycache__/
+.HA_VERSION
+.cloud/
