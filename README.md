@@ -65,9 +65,13 @@ flowchart LR
 | :---: | :---: |
 | ![Overview](docs/images/overview.png) | ![3D Printers](docs/images/3d_printers.png) |
 
-| Wartronick Lab | Energy Dashboard | Areas (`Workshop`, `Showroom`, `Highground`) |
+| Wartronick Lab | Energy Dashboard | Cameras |
 | :---: | :---: | :---: |
-| ![Wartronick Lab](docs/images/wartronick_lab.png) | ![Energy](docs/images/energy.png) | ![Areas](docs/images/areas.png) |
+| ![Wartronick Lab](docs/images/wartronick_lab.png) | ![Energy](docs/images/energy.png) | ![Cameras](docs/images/cameras.png) |
+
+| Integrations | Voice Assistants (LLuMy / Assist) | Media & Spotify | Areas (`Workshop`, `Showroom`, `Highground`) |
+| :---: | :---: | :---: | :---: |
+| ![Integrations](docs/images/integrations.png) | ![Voice Expose](docs/images/voice_expose.png) | ![Media](docs/images/media_spotify.png) | ![Areas](docs/images/areas.png) |
 
 ---
 
