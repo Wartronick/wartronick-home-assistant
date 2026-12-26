@@ -1,0 +1,59 @@
+preheat_ender3a_pla:
+  alias: Preheat Ender 3A PLA
+  icon: mdi:fire
+  sequence:
+    - action: number.set_value
+      target:
+        entity_id: number.ender3a_bed_temp
+      data:
+        value: 60
+    - action: number.set_value
+      target:
+        entity_id: number.ender3a_tool_temp
+      data:
+        value: 200
+
+cooldown_ender3a:
+  alias: Cooldown Ender 3A
+  icon: mdi:snowflake
+  sequence:
+    - action: number.set_value
+      target:
+        entity_id: number.ender3a_bed_temp
+      data:
+        value: 0
+    - action: number.set_value
+      target:
+        entity_id: number.ender3a_tool_temp
+      data:
+        value: 0
+
+preheat_ender3b_pla:
+  alias: Preheat Ender 3B PLA
+  icon: mdi:fire
+  sequence:
+    - action: number.set_value
+      target:
+        entity_id: number.ender3b_bed_temp
+      data:
+        value: 60
+    - action: number.set_value
+      target:
+        entity_id: number.ender3b_tool_temp
+      data:
+        value: 200
+
+cooldown_ender3b:
+  alias: Cooldown Ender 3B
+  icon: mdi:snowflake
+  sequence:
+    - action: number.set_value
+      target:
+        entity_id: number.ender3b_bed_temp
+      data:
+        value: 0
+    - action: number.set_value
+      target:
+        entity_id: number.ender3b_tool_temp
+      data:
+        value: 0
