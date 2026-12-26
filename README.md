@@ -23,7 +23,7 @@ flowchart LR
 
     subgraph Voice["Voice, AI & Remote"]
         Tailscale["Tailscale Mesh & Funnel\n(HTTPS :443)"]
-        GHome["Google Home\n(Nest Mini + Nest Hub 7\")"]
+        GHome["Google Home\n(Nest Mini + Nest Hub 7 in)"]
         LLuMy["LLuMy (Xiaozhi)\n(ws_mcp_server)"]
         Spotify["Spotify Connect"]
     end
@@ -61,9 +61,13 @@ flowchart LR
 
 ### Screenshots
 
-| Overview (`Wartronick Lab` Theme) | 3D Printers | Energy |
+| Overview (`Wartronick Lab` Theme — 1920×1080) | 3D Printers |
+| :---: | :---: |
+| ![Overview](docs/images/overview.png) | ![3D Printers](docs/images/3d_printers.png) |
+
+| Wartronick Lab | Energy Dashboard | Areas (`Workshop`, `Showroom`, `Highground`) |
 | :---: | :---: | :---: |
-| ![Overview](docs/images/overview.png) | ![3D Printers](docs/images/3d_printers.png) | ![Energy](docs/images/energy.png) |
+| ![Wartronick Lab](docs/images/wartronick_lab.png) | ![Energy](docs/images/energy.png) | ![Areas](docs/images/areas.png) |
 
 ---
 
