@@ -1,0 +1,56 @@
+- name: "Channel 1"
+  unique_id: rainmaker_ch1
+  state_topic: "home_lab/ch1/status"
+  command_topic: "home_lab/ch1/set"
+  payload_on: "ON"
+  payload_off: "OFF"
+  optimistic: true
+- name: "Channel 2"
+  unique_id: rainmaker_ch2
+  state_topic: "home_lab/ch2/status"
+  command_topic: "home_lab/ch2/set"
+  payload_on: "ON"
+  payload_off: "OFF"
+  optimistic: true
+- name: "Channel 3"
+  unique_id: rainmaker_ch3
+  state_topic: "home_lab/ch3/status"
+  command_topic: "home_lab/ch3/set"
+  payload_on: "ON"
+  payload_off: "OFF"
+  optimistic: true
+- name: "Channel 4"
+  unique_id: rainmaker_ch4
+  state_topic: "home_lab/ch4/status"
+  command_topic: "home_lab/ch4/set"
+  payload_on: "ON"
+  payload_off: "OFF"
+  optimistic: true
+- name: "Channel 5"
+  unique_id: rainmaker_ch5
+  state_topic: "home_lab/ch5/status"
+  command_topic: "home_lab/ch5/set"
+  payload_on: "ON"
+  payload_off: "OFF"
+  optimistic: true
+- name: "Channel 6"
+  unique_id: rainmaker_ch6
+  state_topic: "home_lab/ch6/status"
+  command_topic: "home_lab/ch6/set"
+  payload_on: "ON"
+  payload_off: "OFF"
+  optimistic: true
+- name: "Channel 7"
+  unique_id: rainmaker_ch7
+  state_topic: "home_lab/ch7/status"
+  command_topic: "home_lab/ch7/set"
+  payload_on: "ON"
+  payload_off: "OFF"
+  optimistic: true
+- name: "Channel 8"
+  unique_id: rainmaker_ch8
+  state_topic: "home_lab/ch8/status"
+  command_topic: "home_lab/ch8/set"
+  payload_on: "ON"
+  payload_off: "OFF"
+  optimistic: true
