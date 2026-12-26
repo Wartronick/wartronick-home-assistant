@@ -1,0 +1,486 @@
+views:
+- path: default_view
+  title: Overview
+  theme: Wartronick Lab
+  type: sections
+  max_columns: 3
+  sections:
+  - type: grid
+    column_span: 1
+    cards:
+    - type: heading
+      heading: Workshop & Showroom
+      heading_style: title
+      icon: mdi:lightbulb-group
+    - type: tile
+      entity: switch.oficina
+      name: Workshop Light
+      icon: mdi:ceiling-light
+      color: amber
+      tap_action:
+        action: toggle
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: switch.bancada
+      name: Bench Light
+      icon: mdi:desk-lamp
+      color: amber
+      tap_action:
+        action: toggle
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: light.led_strip_iot
+      name: LED Strip IoT
+      features:
+      - type: light-brightness
+      grid_options:
+        columns: 6
+        rows: 2
+    - type: tile
+      entity: light.light_rgb
+      name: Light RGB
+      features:
+      - type: light-brightness
+      grid_options:
+        columns: 6
+        rows: 2
+    - type: tile
+      entity: light.light_a
+      name: Light A
+      features:
+      - type: light-brightness
+      grid_options:
+        columns: 6
+        rows: 2
+    - type: tile
+      entity: light.light_b
+      name: Light B
+      features:
+      - type: light-brightness
+      grid_options:
+        columns: 6
+        rows: 2
+    - type: tile
+      entity: light.light_c
+      name: Light C
+      features:
+      - type: light-brightness
+      grid_options:
+        columns: 6
+        rows: 2
+    - type: tile
+      entity: light.light_d
+      name: Light D
+      features:
+      - type: light-brightness
+      grid_options:
+        columns: 6
+        rows: 2
+    - type: heading
+      heading: Highground Switches
+      heading_style: title
+      icon: mdi:stairs-up
+    - type: tile
+      entity: switch.channel_1
+      name: Channel 1
+      tap_action:
+        action: toggle
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: switch.channel_2
+      name: Channel 2
+      tap_action:
+        action: toggle
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: switch.channel_3
+      name: Channel 3
+      tap_action:
+        action: toggle
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: switch.channel_4
+      name: Channel 4
+      tap_action:
+        action: toggle
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: switch.channel_5
+      name: Channel 5
+      tap_action:
+        action: toggle
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: switch.channel_6
+      name: Channel 6
+      tap_action:
+        action: toggle
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: switch.channel_7
+      name: Channel 7
+      tap_action:
+        action: toggle
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: switch.channel_8
+      name: Channel 8
+      tap_action:
+        action: toggle
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: heading
+      heading: Breaker & Printer Controls
+      heading_style: title
+      icon: mdi:toggle-switch
+    - type: tile
+      entity: switch.oficina_smart_meter_wifi_pro_switch_1
+      name: Workshop Main Breaker
+      icon: mdi:electric-switch
+      tap_action:
+        action: toggle
+      grid_options:
+        columns: 12
+        rows: 1
+    - type: tile
+      entity: script.preheat_ender3a_pla
+      name: Preheat 3A
+      color: deep-orange
+      tap_action:
+        action: toggle
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: script.preheat_ender3b_pla
+      name: Preheat 3B
+      color: deep-orange
+      tap_action:
+        action: toggle
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: script.cooldown_ender3a
+      name: Cool 3A
+      color: blue
+      tap_action:
+        action: toggle
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: script.cooldown_ender3b
+      name: Cool 3B
+      color: blue
+      tap_action:
+        action: toggle
+      grid_options:
+        columns: 6
+        rows: 1
+  - type: grid
+    column_span: 1
+    cards:
+    - type: heading
+      heading: Energy Telemetry
+      heading_style: title
+      icon: mdi:flash
+    - type: tile
+      entity: sensor.oficina_smart_meter_wifi_pro_voltage
+      name: Voltage
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: sensor.oficina_smart_meter_wifi_pro_current
+      name: Current
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: sensor.oficina_smart_meter_wifi_pro_power
+      name: Power
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: sensor.oficina_smart_meter_wifi_pro_total_energy
+      name: Total Energy
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: heading
+      heading: 3D Printer Telemetry
+      heading_style: title
+      icon: mdi:printer-3d-nozzle-outline
+    - type: tile
+      entity: sensor.ender3a_state
+      name: Ender 3A
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: sensor.ender3b_state
+      name: Ender 3B
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: sensor.ender3a_progress
+      name: Ender 3A %
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: sensor.ender3b_progress
+      name: Ender 3B %
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: sensor.ender3a_bed_temp
+      name: 3A Bed
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: sensor.ender3b_bed_temp
+      name: 3B Bed
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: sensor.ender3a_tool_temp
+      name: 3A Tool
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: sensor.ender3b_tool_temp
+      name: 3B Tool
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: picture-entity
+      entity: camera.ender3a_cam
+      name: ENDER 3 - A
+      show_state: false
+      show_name: true
+      camera_view: auto
+      fit_mode: cover
+      grid_options:
+        columns: 6
+        rows: 3
+    - type: picture-entity
+      entity: camera.ender3b_cam
+      name: ENDER 3 - B
+      show_state: false
+      show_name: true
+      camera_view: auto
+      fit_mode: cover
+      grid_options:
+        columns: 6
+        rows: 3
+    - type: heading
+      heading: Climate & Environment
+      heading_style: title
+      icon: mdi:thermometer
+    - type: weather-forecast
+      entity: weather.forecast_home_lab
+      show_forecast: false
+      grid_options:
+        columns: 12
+    - type: tile
+      entity: sensor.clima_oficina_temperatura
+      name: Tuya Temp
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: sensor.clima_oficina_umidade
+      name: Tuya Hum
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: sensor.temperature
+      name: RM Temp
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: sensor.humidity
+      name: RM Hum
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: sensor.pressure
+      name: Pressure
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: sensor.brightness
+      name: Brightness
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: binary_sensor.oficina_motion_sensor_a_motion
+      name: Motion Sensor A
+      grid_options:
+        columns: 12
+        rows: 1
+  - type: grid
+    column_span: 1
+    cards:
+    - type: heading
+      heading: Servers & Network
+      heading_style: title
+      icon: mdi:server-network
+    - type: tile
+      entity: sensor.rpi_4_temperature
+      name: RPi 4 Temp
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: sensor.rpi_3_temperature
+      name: RPi 3 Temp
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: sensor.rpi_4_cpu
+      name: RPi 4 CPU
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: sensor.rpi_3_cpu
+      name: RPi 3 CPU
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: sensor.rpi_4_memory
+      name: RPi 4 RAM
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: sensor.rpi_3_memory
+      name: RPi 3 RAM
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: sensor.rpi_4_disk
+      name: RPi 4 Disk
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: sensor.rpi_3_disk
+      name: RPi 3 Disk
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: sensor.rpi_4_ip
+      name: RPi 4 IP
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: sensor.rpi_3_ip
+      name: RPi 3 IP
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: sensor.router_baixar
+      name: Download
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: sensor.router_carregar
+      name: Upload
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: sensor.router_ping
+      name: Ping
+      grid_options:
+        columns: 12
+        rows: 1
+    - type: heading
+      heading: Devices & Presence
+      heading_style: title
+      icon: mdi:cellphone-link
+    - type: tile
+      entity: sensor.wartronick_phone_battery_level
+      name: Phone
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: sensor.wartronick_tab_battery_level
+      name: Tablet
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: map
+      entities:
+      - entity: device_tracker.wartronick_phone
+      - entity: device_tracker.wartronick_tab_2
+      default_zoom: 15
+      grid_options:
+        columns: 12
+        rows: 4
+    - type: heading
+      heading: Media
+      heading_style: title
+      icon: mdi:cast
+    - type: media-control
+      entity: media_player.nesthub9b08
+      grid_options:
+        columns: 12
+    - type: tile
+      entity: media_player.oficina
+      name: Nest Mini
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: media_player.sound_systen
+      name: Sound System
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: media-control
+      entity: media_player.workshop_spotify_alexandre_domingues
+      grid_options:
+        columns: 12
